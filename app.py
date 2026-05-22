@@ -2,7 +2,8 @@ import streamlit as st
 import numpy as np
 import json
 from PIL import Image
-import tflite_runtime.interpreter as tflite
+# tflite-runtime er poriborte tensorflow-cpu use kora hoyeche error avoid korar jonno
+import tensorflow as tf
 
 # ─── Page Config ────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -160,7 +161,8 @@ html, body, [class*="css"] {
 # ─── Load Model ─────────────────────────────────────────────────────────────
 @st.cache_resource
 def load_model():
-    interpreter = tflite.Interpreter(model_path='fashion_model.tflite')
+    # tensorflow lite interpreter use kora hoyeche
+    interpreter = tf.lite.Interpreter(model_path='fashion_model.tflite')
     interpreter.allocate_tensors()
     with open('classes.json') as f:
         class_names = json.load(f)
